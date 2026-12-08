@@ -169,6 +169,12 @@ interface CDIELTSLayoutProps {
   onDevFinish?: () => void;
 }
 
+// The library puts its flex sizing on a wrapper around each Panel's own div,
+// so the one-pane phone view is applied from the Group, at that wrapper level.
+const PANE_HIDDEN = "pane-hidden";
+const ONE_PANE =
+  "[&>div]:!flex-[1_1_100%] [&>div:has(>.pane-hidden)]:!absolute [&>div:has(>.pane-hidden)]:inset-0 [&>div:has(>.pane-hidden)]:invisible";
+
 const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
   children,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for API; may be used for document title later
@@ -523,6 +529,7 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
   const handleQuestionClick = (index: number) => {
     if (controlledCurrentIndex === undefined) setInternalIndex(index);
     onQuestionClick?.(index);
+    setMobilePane("right"); // phones: a tapped question number shows the questions
 
     const element = document.getElementById(`q-${index + 1}`);
     if (element) {
@@ -588,8 +595,12 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
     return () => observer.disconnect();
   }, [activeTab, controlledCurrentIndex]);
 
-  // Phones/tablets in portrait: stack passage over questions instead of side by side.
+  // Phones/tablets in portrait: one pane at a time, switched by a tab bar
+  // (two 195px columns are unreadable). The hidden pane stays mounted and
+  // only invisible, so its scroll position and highlights survive the switch.
   const [narrow, setNarrow] = useState(false);
+  const [mobilePane, setMobilePane] = useState<"left" | "right">("left");
+  useEffect(() => setMobilePane("left"), [activeTab]);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
     const sync = () => setNarrow(mq.matches);
@@ -625,12 +636,35 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
         )}
       >
         {layoutMode === "SPLIT" ? (
-          <Group key={narrow ? "v" : "h"} orientation={narrow ? "vertical" : "horizontal"}>
+          <div className="h-full flex flex-col">
+          {narrow && (
+            <div role="tablist" className="flex-shrink-0 grid grid-cols-2 gap-1 p-1.5 bg-paper border-b border-rule">
+              {(["left", "right"] as const).map((pane) => (
+                <button
+                  key={pane}
+                  type="button"
+                  role="tab"
+                  aria-selected={mobilePane === pane}
+                  onClick={() => setMobilePane(pane)}
+                  className={cn(
+                    "h-9 rounded-md text-[13px] font-semibold tracking-tight transition-colors",
+                    mobilePane === pane ? "bg-ink text-paper" : "text-ink-soft bg-paper-2",
+                  )}
+                >
+                  {pane === "left"
+                    ? activeTab === "WRITING" ? "Даалгавар" : "Бичвэр"
+                    : activeTab === "WRITING" ? "Эссэ" : "Асуултууд"}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="flex-1 min-h-0 relative">
+          <Group orientation="horizontal" className={cn(narrow && ONE_PANE)}>
             {/* Left Panel: Content / Passage — stable; inner content page-turns */}
             <Panel
               defaultSize={50}
               minSize={20}
-              className={cn("h-full flex flex-col border-rule", narrow ? "border-b" : "border-r")}
+              className={cn("h-full flex flex-col border-r border-rule", narrow && mobilePane !== "left" && PANE_HIDDEN)}
             >
               {/* Font size/weight/width toolbar — only shown on Reading */}
               {activeTab === "READING" && (
@@ -691,10 +725,10 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
               </div>
             </Panel>
 
-            <Separator className={cn("hover:bg-mint transition-colors flex items-center justify-center bg-rule", narrow ? "h-3 cursor-row-resize" : "w-px px-0 cursor-col-resize")} />
+            <Separator className={cn("w-px px-0 hover:bg-mint transition-colors cursor-col-resize flex items-center justify-center bg-rule", narrow && "hidden")} />
 
             {/* Right Panel: Questions — stable; inner content page-turns */}
-            <Panel defaultSize={50} minSize={20} className="h-full">
+            <Panel defaultSize={50} minSize={20} className={cn("h-full", narrow && mobilePane !== "right" && PANE_HIDDEN)}>
               <div
                 ref={questionsContainerRef}
                 onMouseUp={captureSelection}
@@ -723,6 +757,8 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
               </div>
             </Panel>
           </Group>
+          </div>
+          </div>
         ) : (
           <div
             ref={questionsContainerRef}
