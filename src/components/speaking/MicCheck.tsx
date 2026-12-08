@@ -88,8 +88,11 @@ export function MicCheck({
 
     rafRef.current = requestAnimationFrame(tick);
     // Some phones never feed the meter (suspended analyser). Don't trap the
-    // candidate: after 12 s let them go on; the speaker test still runs.
-    const giveUp = setTimeout(() => setStage("ready"), 12_000);
+    // candidate there: after 12 s let them go on. Touch devices only — on an
+    // exam-room PC a silent meter means a broken mic, which staff must catch
+    // before the interview rather than record 15 minutes of silence.
+    const touch = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+    const giveUp = touch ? setTimeout(() => setStage("ready"), 12_000) : undefined;
     return () => {
       clearTimeout(giveUp);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
