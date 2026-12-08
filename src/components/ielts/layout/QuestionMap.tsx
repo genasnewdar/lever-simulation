@@ -118,7 +118,7 @@ const QuestionMap: React.FC<QuestionMapProps> = ({
                   key={task}
                   onClick={() => onWritingTaskChange?.(task)}
                   className={cn(
-                    "px-5 py-1.5 rounded-md text-[13px] font-medium tracking-tight transition-all border",
+                    "px-3 sm:px-5 py-1.5 whitespace-nowrap rounded-md text-[13px] font-medium tracking-tight transition-all border",
                     isActive
                       ? "bg-ink text-paper border-ink"
                       : "bg-paper text-ink-soft border-rule hover:border-ink-soft hover:text-ink",

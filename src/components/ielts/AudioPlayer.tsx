@@ -376,7 +376,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
             style={{ width: `${progress}%` }}
           />
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
           <Volume2 className="w-4 h-4 text-gray-500" />
           <input
             type="range"
@@ -397,7 +397,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center gap-4 w-full bg-paper border-b border-rule px-4 py-3",
+        "flex items-center gap-2 sm:gap-4 w-full bg-paper border-b border-rule px-3 sm:px-4 py-3",
         !hasAudio && "opacity-80",
         className,
       )}>
@@ -444,7 +444,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
           className="flex-1 h-2 rounded-full appearance-none bg-paper-3 accent-mint cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
-      <div className="flex items-center gap-2">
+      <div className="hidden sm:flex items-center gap-2">
         <Volume2 className="w-5 h-5 text-gray-500 flex-shrink-0" />
         <input
           type="range"
