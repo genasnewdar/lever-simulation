@@ -87,7 +87,11 @@ export function MicCheck({
     };
 
     rafRef.current = requestAnimationFrame(tick);
+    // Some phones never feed the meter (suspended analyser). Don't trap the
+    // candidate: after 12 s let them go on; the speaker test still runs.
+    const giveUp = setTimeout(() => setStage("ready"), 12_000);
     return () => {
+      clearTimeout(giveUp);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     };

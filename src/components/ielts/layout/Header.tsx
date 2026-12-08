@@ -42,8 +42,8 @@ const Header: React.FC<HeaderProps> = ({
   onDevFinish,
 }) => {
   return (
-    <header className="h-[64px] bg-paper px-8 flex items-center justify-between fixed top-0 w-full z-50 border-b border-rule">
-      <div className="flex items-center gap-6 min-w-[360px]">
+    <header className="h-[64px] bg-paper px-3 sm:px-8 flex items-center justify-between fixed top-0 w-full z-50 border-b border-rule">
+      <div className="flex items-center gap-3 sm:gap-6 sm:min-w-[360px]">
         <Logo size={36} />
         {!hideSectionTabs && (
           <nav className="flex items-center gap-1" aria-label="Exam sections">
@@ -87,8 +87,8 @@ const Header: React.FC<HeaderProps> = ({
         />
       </div>
 
-      <div className="flex items-center gap-5 min-w-[300px] justify-end">
-        <span className="text-[13px] font-medium text-ink-soft tracking-tight">
+      <div className="flex items-center gap-5 sm:min-w-[300px] justify-end">
+        <span className="hidden sm:inline text-[13px] font-medium text-ink-soft tracking-tight">
           {userName}
         </span>
         {isLocalhost && onDevFinish && (

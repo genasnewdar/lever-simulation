@@ -1551,10 +1551,14 @@ export default function IeltsTakeTestPage(props: PageProps) {
       }).catch(() => {});
     };
 
+    // Phones and tablets leave fullscreen and the tab on their own (keyboard,
+    // a call, the screen locking). Still report it, but don't scold the candidate.
+    const touch = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+
     const handleFullscreenChange = () => {
       if (!document.fullscreenElement) {
         reportProctorEvent("FULLSCREEN_EXIT");
-        toast.warning(
+        if (!touch) toast.warning(
           "Анхааруулга: Бүтэн дэлгэцээс гарах нь шалгалтын дүрэм зөрчилд тооцогдоно!",
           { position: "top-center", autoClose: 5000 },
         );
@@ -1568,7 +1572,7 @@ export default function IeltsTakeTestPage(props: PageProps) {
         // protects against losing the last keystrokes if the user switches
         // tabs, locks the screen, or the section is finished externally.
         submitCurrentAnswers().catch(() => {});
-        toast.warning("Анхааруулга: Шалгалтын үеэр таб солих хориотой!", {
+        if (!touch) toast.warning("Анхааруулга: Шалгалтын үеэр таб солих хориотой!", {
           position: "top-center",
           autoClose: 10000,
         });
@@ -1981,7 +1985,7 @@ export default function IeltsTakeTestPage(props: PageProps) {
                         </button>
                       )}
                     </div>
-                    <h2 className="font-serif text-[2.6rem] font-semibold text-ink leading-[1.08] tracking-[-0.022em]">
+                    <h2 className="font-serif text-3xl sm:text-[2.6rem] font-semibold text-ink leading-[1.08] tracking-[-0.022em]">
                       {activePassage.title}
                     </h2>
                   </header>
@@ -2043,7 +2047,7 @@ export default function IeltsTakeTestPage(props: PageProps) {
                         Writing
                       </span>
                     </div>
-                    <h2 className="font-serif text-[2.4rem] font-semibold text-ink leading-[1.08] tracking-[-0.022em]">
+                    <h2 className="font-serif text-3xl sm:text-[2.4rem] font-semibold text-ink leading-[1.08] tracking-[-0.022em]">
                       {activeWritingPrompt.title}
                     </h2>
                   </header>
@@ -2108,7 +2112,7 @@ export default function IeltsTakeTestPage(props: PageProps) {
                   data-gramm_editor="false"
                   data-enable-grammarly="false"
                   onContextMenu={(e) => e.preventDefault()}
-                  className="flex-1 w-full min-h-[640px] p-8 font-serif text-[1.1875rem] leading-[1.75] tracking-tight text-ink bg-paper border border-rule rounded-md focus:border-mint focus:ring-1 focus:ring-mint/30 outline-none resize-none transition-all"
+                  className="flex-1 w-full min-h-[45dvh] sm:min-h-[640px] p-4 sm:p-8 font-serif text-[1.1875rem] leading-[1.75] tracking-tight text-ink bg-paper border border-rule rounded-md focus:border-mint focus:ring-1 focus:ring-mint/30 outline-none resize-none transition-all"
                   placeholder="Begin writing here…"
                 />
               </div>

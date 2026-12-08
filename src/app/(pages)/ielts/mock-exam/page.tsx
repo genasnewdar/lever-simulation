@@ -114,6 +114,9 @@ function IeltsMockExamPageInner() {
   };
 
   const handleResume = () => {
+    // Coming back to this device (e.g. phone -> laptop -> phone): the token kept
+    // here is stale, and every save would 409. Claim afresh on the test page.
+    useExamCodeStore.getState().setDeviceToken(null);
     toggleFullscreen();
     router.push(`/ielts/take-test/${attemptId}`);
   };
@@ -127,8 +130,9 @@ function IeltsMockExamPageInner() {
   useEffect(() => {
     if (status === "idle") return;
 
+    const touch = window.matchMedia?.("(pointer: coarse)").matches ?? false;
     const handleFullscreenChange = () => {
-      if (!document.fullscreenElement) {
+      if (!document.fullscreenElement && !touch) {
         toast.warning(
           "Анхааруулга: Бүтэн дэлгэцээс гарах нь шалгалтын дүрэм зөрчилд тооцогдоно!",
           { position: "top-center", autoClose: 5000 },
@@ -137,7 +141,7 @@ function IeltsMockExamPageInner() {
     };
 
     const handleVisibilityChange = () => {
-      if (document.hidden) {
+      if (document.hidden && !touch) {
         toast.warning("Анхааруулга: Шалгалтын үеэр таб солих хориотой!", {
           position: "top-center",
           autoClose: 10000,

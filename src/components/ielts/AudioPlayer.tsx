@@ -356,7 +356,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
             disabled={!hasAudio}
             title={hasError ? "Дахин оролдох" : "Аудио эхлүүлэх"}
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
+              "flex items-center gap-1.5 rounded-full px-4 py-2 sm:px-3 sm:py-1 text-[13px] sm:text-[11px] font-semibold uppercase tracking-wider transition-colors disabled:opacity-50 disabled:cursor-not-allowed",
               hasError
                 ? "bg-rose-100 text-rose-600 hover:bg-rose-200"
                 : "bg-mint-soft text-mint-deep hover:bg-mint hover:text-paper",

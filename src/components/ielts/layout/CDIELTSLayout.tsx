@@ -588,9 +588,19 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
     return () => observer.disconnect();
   }, [activeTab, controlledCurrentIndex]);
 
+  // Phones/tablets in portrait: stack passage over questions instead of side by side.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
-    <div className="exam-locked h-screen flex flex-col bg-paper overflow-hidden select-none font-sans">
+    <div className="exam-locked h-screen h-dvh flex flex-col bg-paper overflow-hidden select-none font-sans">
       <Header
         userName={userName}
         initialSeconds={initialSeconds}
@@ -615,12 +625,12 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
         )}
       >
         {layoutMode === "SPLIT" ? (
-          <Group orientation="horizontal">
+          <Group key={narrow ? "v" : "h"} orientation={narrow ? "vertical" : "horizontal"}>
             {/* Left Panel: Content / Passage — stable; inner content page-turns */}
             <Panel
               defaultSize={50}
               minSize={20}
-              className="h-full border-r border-rule flex flex-col"
+              className={cn("h-full flex flex-col border-rule", narrow ? "border-b" : "border-r")}
             >
               {/* Font size/weight/width toolbar — only shown on Reading */}
               {activeTab === "READING" && (
@@ -647,7 +657,7 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
               )}
               <div
                 ref={passageContainerRef}
-                className="flex-1 overflow-y-auto custom-scrollbar px-8 lg:px-16 py-10 lg:py-14 select-text bg-paper"
+                className="flex-1 overflow-y-auto custom-scrollbar px-4 sm:px-8 lg:px-16 py-6 sm:py-10 lg:py-14 select-text bg-paper"
                 onMouseUp={captureSelection}
                 style={
                   activeTab === "READING"
@@ -681,7 +691,7 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
               </div>
             </Panel>
 
-            <Separator className="w-px px-0 hover:bg-mint transition-colors cursor-col-resize flex items-center justify-center bg-rule" />
+            <Separator className={cn("hover:bg-mint transition-colors flex items-center justify-center bg-rule", narrow ? "h-3 cursor-row-resize" : "w-px px-0 cursor-col-resize")} />
 
             {/* Right Panel: Questions — stable; inner content page-turns */}
             <Panel defaultSize={50} minSize={20} className="h-full">
@@ -689,7 +699,7 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
                 ref={questionsContainerRef}
                 onMouseUp={captureSelection}
                 onContextMenu={handleQuestionsContextMenu}
-                className="h-full overflow-y-auto custom-scrollbar px-8 lg:px-14 py-10 lg:py-14 bg-paper-2 right-panel-scroll select-text"
+                className="h-full overflow-y-auto custom-scrollbar px-4 sm:px-8 lg:px-14 py-6 sm:py-10 lg:py-14 bg-paper-2 right-panel-scroll select-text"
               >
                 <div
                   className={cn(
@@ -718,7 +728,7 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
             ref={questionsContainerRef}
             onMouseUp={captureSelection}
             onContextMenu={handleQuestionsContextMenu}
-            className="h-full overflow-y-auto custom-scrollbar px-8 lg:px-14 py-10 lg:py-14 bg-paper-2 right-panel-scroll select-text"
+            className="h-full overflow-y-auto custom-scrollbar px-4 sm:px-8 lg:px-14 py-6 sm:py-10 lg:py-14 bg-paper-2 right-panel-scroll select-text"
           >
             <div className="max-w-[68ch] mx-auto">
               <AnimatePresence mode="wait" initial={false}>

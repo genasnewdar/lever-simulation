@@ -75,6 +75,14 @@ export function useExaminerVoice() {
 
   /** Open audio output while the student's click still counts as a gesture. */
   const prime = useCallback(() => {
+    // iPhone mutes Web Audio when the ring/silent switch is off; "playback"
+    // makes the examiner audible like a video. Safari 17+, ignored elsewhere.
+    try {
+      const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+      if (session) session.type = "playback";
+    } catch {
+      /* not supported */
+    }
     getContext()
       ?.resume()
       .catch(() => {
