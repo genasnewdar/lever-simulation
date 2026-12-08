@@ -602,7 +602,8 @@ const CDIELTSLayout: React.FC<CDIELTSLayoutProps> = ({
   const [mobilePane, setMobilePane] = useState<"left" | "right">("left");
   useEffect(() => setMobilePane("left"), [activeTab]);
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
+    // Portrait phones, and phones turned sideways (short, not narrow).
+    const mq = window.matchMedia("(max-width: 767px), (max-height: 500px)");
     const sync = () => setNarrow(mq.matches);
     sync();
     mq.addEventListener("change", sync);
