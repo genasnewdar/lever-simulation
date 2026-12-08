@@ -82,15 +82,15 @@ const Timer: React.FC<TimerProps> = ({ initialSeconds, onTimeExpire, controlledS
         isLowTime ? "text-mint-deep" : "text-ink",
       )}
     >
-      <span className="text-[26px] font-semibold leading-none tracking-[-0.02em]">
+      <span className="text-[20px] sm:text-[26px] font-semibold leading-none tracking-[-0.02em]">
         {pad(hours)}
       </span>
-      <span className="text-[22px] leading-none text-muted">:</span>
-      <span className="text-[26px] font-semibold leading-none tracking-[-0.02em]">
+      <span className="text-[16px] sm:text-[22px] leading-none text-muted">:</span>
+      <span className="text-[20px] sm:text-[26px] font-semibold leading-none tracking-[-0.02em]">
         {pad(minutes)}
       </span>
-      <span className="text-[22px] leading-none text-muted">:</span>
-      <span className="text-[26px] font-semibold leading-none tracking-[-0.02em]">
+      <span className="text-[16px] sm:text-[22px] leading-none text-muted">:</span>
+      <span className="text-[20px] sm:text-[26px] font-semibold leading-none tracking-[-0.02em]">
         {pad(secs)}
       </span>
     </div>

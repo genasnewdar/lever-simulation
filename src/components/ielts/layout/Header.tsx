@@ -44,7 +44,10 @@ const Header: React.FC<HeaderProps> = ({
   return (
     <header className="h-[64px] bg-paper px-3 sm:px-8 flex items-center justify-between fixed top-0 w-full z-50 border-b border-rule">
       <div className="flex items-center gap-3 sm:gap-6 sm:min-w-[360px]">
-        <Logo size={36} />
+        {/* Small phones: with section tabs showing, the logo would push them under the timer. */}
+        <span className={cn("flex-shrink-0", !hideSectionTabs && "hidden sm:inline-flex")}>
+          <Logo size={36} />
+        </span>
         {!hideSectionTabs && (
           <nav className="flex items-center gap-1" aria-label="Exam sections">
             {sections.map((section) => {
@@ -55,7 +58,7 @@ const Header: React.FC<HeaderProps> = ({
                   onClick={() => onTabChange(section.id)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative px-3 py-1.5 text-[13px] font-semibold tracking-tight transition-colors",
+                    "relative px-2 sm:px-3 py-1.5 text-[12px] sm:text-[13px] font-semibold tracking-tight transition-colors",
                     active
                       ? "text-ink"
                       : "text-muted hover:text-ink-soft",
@@ -65,7 +68,7 @@ const Header: React.FC<HeaderProps> = ({
                   <span
                     aria-hidden
                     className={cn(
-                      "absolute left-3 right-3 -bottom-[19px] h-[2px] rounded-full transition-all",
+                      "absolute left-2 right-2 sm:left-3 sm:right-3 -bottom-[19px] h-[2px] rounded-full transition-all",
                       active
                         ? "bg-mint opacity-100"
                         : "bg-transparent opacity-0",

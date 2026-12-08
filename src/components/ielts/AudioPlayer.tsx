@@ -441,7 +441,7 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
           value={currentTime}
           onChange={handleSeek}
           disabled={!hasAudio}
-          className="flex-1 h-2 rounded-full appearance-none bg-paper-3 accent-mint cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 min-w-0 w-full h-2 rounded-full appearance-none bg-paper-3 accent-mint cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         />
       </div>
       <div className="hidden sm:flex items-center gap-2">
